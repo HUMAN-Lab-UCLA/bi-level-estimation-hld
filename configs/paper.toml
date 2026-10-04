@@ -1,0 +1,65 @@
+# Final settings of the paper's runs. Every key can be overridden on the command line with
+# --set section.key=value; the number of estimation origins is always a command-line argument (--origins).
+
+[instance]
+min_flow = 5                      # choice set: workplaces with at least this many LODES commuters
+holdout_fraction = 0.1            # validation origins: max(4, round(0.1 N))
+split_seed = 21                   # seeded shuffle of the top N + held origins
+capacity_hours = 4.0              # hours of demand loaded against hourly link capacities (6-10 am)
+dest_extra = ["logdist", "match20"]
+lambda0 = 0.05                    # sets the price scale of the corrector only
+routes_per_road_mode = 3
+bpr_alpha = 0.15
+bpr_beta = 4.0
+walk_max_km = 5.0
+bike_max_km = 15.0
+speed_walk_kph = 4.8
+speed_bike_kph = 15.0
+speed_pt_kph = 22.0
+county = "06037"                  # Los Angeles County
+crs = "EPSG:26945"                # projected CRS of tract centroids and network nodes (meters); must match
+                                  # the crs in network.json
+origin_order = "configs/origin_order_la2019.txt"  # pinned origin ranking (relative to the repository); "none": by jobs
+
+[solver]                          # HLD corrector (L-BFGS-B on the reduced dual)
+max_iter = 30000
+stop_flow = 4.0e-3                # flow residual quantile below this ...
+stop_moment = 1.0e-4              # ... and moment residual below this: converged
+stop_quantile = 0.9999
+stall_patience = 400              # oracle calls without a 2% gain in the flow residual
+stall_restarts = 3
+reseed_patience = 15              # re-seed the diagonal scaling after this many flat calls
+reseed_max = 50
+gtol = 1.0e-8
+
+[outer]                           # epsilon-constraint search over s = log(theta_D, theta_M, lambda)
+start = [1.0, 1.0, 1.0]           # s_ref
+eps_from_start = true             # (eps_M, eps_f) = (L_M, L_f) at s_ref
+theta_min = 0.02
+lam_min = 0.001
+lam_max = 10.0
+delta0 = 0.3                      # trust region radius (infinity norm, log scale)
+delta_max = 0.6
+max_outer = 20
+stay_feasible = true
+feasible_tol = 5.0e-4
+stop_at_full_radius = true
+resolution_factor = 1.0           # stop when predicted decrease < factor x paired-bootstrap SE
+bootstrap_draws = 2000
+bootstrap_seed = 20260917
+filter_gamma = 1.0e-4
+gmres_rtol = 1.0e-6
+gmres_restart = 40
+gmres_maxiter = 20
+
+[conic]                           # MOSEK baseline (Linux for forked solves)
+pfeas = 1.0e-5
+dfeas = 1.0e-7
+rel_gap = 1.0e-4
+mu_red = 1.0e-8
+solve_form = "MSK_SOLVE_DUAL"
+threads = 0                       # 0 = MOSEK default
+fd_step = 0.05                    # forward-difference step in log s
+fd_parallel = false
+fd_threads = 0                    # 0 = max(1, (threads or CPU count) // 3)
+isolation = "auto"                # fork on Linux, in-process elsewhere

@@ -1,0 +1,81 @@
+{
+ "source": "Conic calibration of the paper at 2,250 origins from s_ref, server run 'conic5_2250' (184 MOSEK threads, 24 h limit). Not finished, stopped at its 24 h limit after 4 cold solves (the start and the 3 forward differences), before its first outer step.",
+ "run": {
+  "command": "calibrate",
+  "inner": "conic",
+  "origins": 2250,
+  "tag": "conic_2250",
+  "threads": 184,
+  "fd_parallel": false,
+  "fd_threads": 0,
+  "limit_hours": 24
+ },
+ "instance": {
+  "origins": 2250,
+  "train_routes": 1233892
+ },
+ "tolerances": {
+  "eps_M": 4.447383635058845,
+  "eps_f": 1.784901514688625,
+  "start_solve_seconds": 16459.737286806107
+ },
+ "cold_solves": [
+  {
+   "theta": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "status": "optimal",
+   "seconds": 16459.737286806107
+  },
+  {
+   "theta": [
+    1.0512710963760241,
+    1.0,
+    1.0
+   ],
+   "status": "optimal",
+   "seconds": 17149.68620944023
+  },
+  {
+   "theta": [
+    1.0,
+    1.0512710963760241,
+    1.0
+   ],
+   "status": "optimal",
+   "seconds": 18681.161556720734
+  },
+  {
+   "theta": [
+    1.0,
+    1.0,
+    1.0512710963760241
+   ],
+   "status": "optimal",
+   "seconds": 17960.34654188156
+  }
+ ],
+ "outer": [
+  {
+   "iter": 0,
+   "theta": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "L_D": 4.097456435785303,
+   "L_M": 4.447383635058845,
+   "L_f": 1.784901514688625,
+   "R2": 0.6094072015947949,
+   "CPC": 0.7844725942127846,
+   "h": 0.0,
+   "accepted": true,
+   "solve": {
+    "seconds": 16459.737286806107,
+    "calls": 0
+   }
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+# The data-backed regression test (pytest -m data): the paper's settings, run with --origins 10.
+inherit = "paper.toml"

@@ -1,0 +1,53 @@
+# data and run outputs are never committed (see docs/data.md); notebooks/paper_results/ holds the stored results of the paper
+data/
+!src/hldcal/data/
+results/
+cache/
+*.npz
+!notebooks/paper_results/county/iterates/*.npz
+*.npy
+*.parquet
+!notebooks/paper_results/post/*.parquet
+*.pkl
+*.gpkg
+!notebooks/paper_results/tracts/la_tracts_2020.gpkg
+*.lic
+
+# raw inputs a user may keep next to the code (networks, PeMS extracts): kept out of the repository
+*.xml
+*.xml.gz
+*.zip
+*.csv
+*.csv.gz
+
+# figure outputs
+figures/*.pdf
+figures/*.png
+*.pdf
+!docs/**/*.pdf
+
+# logs and scratch directories
+*.log
+.scratch/
+scratch/
+tmp/
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# editors, assistants and OS
+.DS_Store
+.idea/
+.vscode/
+.claude/
+CLAUDE.md

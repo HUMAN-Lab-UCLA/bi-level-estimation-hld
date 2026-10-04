@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "bi-level-estimation-hld: code for Learning Behavioral Parameters of Network Equilibrium Models from Aggregate Mobility Data"
+type: software
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/Tenglonghong/bi-level-estimation-hld"
+authors:
+  - family-names: Hong
+    given-names: Tenglong
+    affiliation: "University of California, Los Angeles"
+  - family-names: Kim
+    given-names: Youngseo
+    affiliation: "University of California, Los Angeles"
+preferred-citation:
+  type: generic
+  status: preprint
+  title: "Learning Behavioral Parameters of Network Equilibrium Models from Aggregate Mobility Data"
+  authors:
+    - family-names: Hong
+      given-names: Tenglong
+      affiliation: "University of California, Los Angeles"
+    - family-names: Kim
+      given-names: Youngseo
+      affiliation: "University of California, Los Angeles"
+  publisher:
+    name: arXiv
+  url: "https://arxiv.org/abs/2610.35723"
+  year: 2026

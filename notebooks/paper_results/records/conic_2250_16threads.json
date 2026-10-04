@@ -1,0 +1,14 @@
+{
+ "source": "Cold conic solve at s_ref on the county with 16 MOSEK threads (2 Oct 2026, a 16-core node, 3 h 50 min job limit): peak resident memory (VmHWM) of the solver process, sampled every 30 s. The peak was reached before the first interior-point iteration and held through the iterations that followed; the solve did not finish within the job limit, so the record has no time.",
+ "method": "conic",
+ "origins": 2250,
+ "theta": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "threads": 16,
+ "status": "not finished (job limit)",
+ "peak_rss_kib": 290617476,
+ "peak_rss_gib": 277.15442276000977
+}

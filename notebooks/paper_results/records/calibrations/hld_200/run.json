@@ -1,0 +1,96 @@
+{
+ "source": "HLD calibration of the paper at 200 origins from s_ref = (1, 1, 1), server run 'hldrs200' (29-30 Sep 2026, re-seeded preconditioner). Kept: the fields Table I reads (wall time, the cold start solve), the tolerances, the search history and the end point. Routes from the run log.",
+ "run": {
+  "command": "calibrate",
+  "inner": "hld",
+  "origins": 200,
+  "tag": "hld_200"
+ },
+ "instance": {
+  "origins": 200,
+  "train_routes": 189213,
+  "links": 234985,
+  "congestible": 169372,
+  "test_origins": 20
+ },
+ "tolerances": {
+  "eps_M": 2.9197295921233986,
+  "eps_f": 2.0097794260981527,
+  "start_solve_seconds": 15.415969848632812
+ },
+ "outer": [
+  {
+   "iter": 0,
+   "theta": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "L_D": 4.342197021774027,
+   "L_M": 2.9197295921233986,
+   "L_f": 2.0097794260981527,
+   "R2": 0.7730468113199966,
+   "CPC": 0.8009343552064648,
+   "h": 0.0,
+   "accepted": true,
+   "solve": {
+    "seconds": 15.415969848632812,
+    "calls": 93
+   }
+  },
+  {
+   "iter": 1,
+   "theta": [
+    0.8853376704032783,
+    0.9999999991199551,
+    0.7408182208446967
+   ],
+   "L_D": 4.336888102905307,
+   "L_M": 2.6402986266231068,
+   "L_f": 2.010114428988685,
+   "R2": 0.7757474700612246,
+   "CPC": 0.8058478707684733,
+   "h": 0.00016668639661758262,
+   "accepted": true,
+   "solve": {
+    "seconds": 18.33340883255005,
+    "calls": 90
+   }
+  },
+  {
+   "iter": 2,
+   "theta": [
+    0.7799736871738359,
+    0.9999999990639579,
+    0.4800029959004557
+   ],
+   "L_D": 4.3349343462006,
+   "L_M": 2.466515829957826,
+   "L_f": 2.01067086641077,
+   "R2": 0.7742723226529828,
+   "CPC": 0.8085118431901155,
+   "h": 0.00044355131764280245,
+   "accepted": true,
+   "solve": {
+    "seconds": 16.22481894493103,
+    "calls": 91
+   }
+  }
+ ],
+ "final": {
+  "theta": [
+   0.7799736871738359,
+   0.9999999990639579,
+   0.4800029959004557
+  ],
+  "L_D": 4.3349343462006,
+  "L_M": 2.466515829957826,
+  "L_f": 2.01067086641077,
+  "R2": 0.7742723226529828,
+  "CPC": 0.8085118431901155,
+  "h": 0.00044355131764280245,
+  "iter": 2,
+  "stop": "resolution: pred_dec -1.12e-05 < 1 x SE 3.88e-04"
+ },
+ "wall_seconds": 101.79007029533386
+}

@@ -1,0 +1,28 @@
+# The 12 lanes of the loss mesh behind the outer-search figure (hldcal mesh --lane A ... L).
+# Seeds only warm-start a lane: "start" is iterate 0 of the county calibration, "final" its last iterate.
+calibration = "results/calibrate/hld_2250"   # relative to the repository root (hldcal mesh --run overrides)
+
+[settings]
+start_iter = 6000                 # iteration cap at a level's first point
+step_iter = 1500                  # cap of every continuation step
+stop_flow = 4.0e-3                # scaled by clip(lambda / 0.05, 1, 20)
+stall_restarts = 2
+reseed = false                    # the paper's mesh ran without re-seeding
+
+[grids]
+fine = [0.02, 0.032, 0.05, 0.08, 0.125, 0.2, 0.32, 0.5, 1.0]
+corner = [0.36, 0.4, 0.45, 1.0]
+
+[lanes]
+A = { lam = [0.06, 0.25], grid = "fine", seed = "start" }
+B = { lam = [0.12, 0.5], grid = "fine", seed = "start" }
+C = { lam = [1.0, 2.0], grid = "fine", seed = "start" }
+D = { lam = [4.0, 8.0], grid = "fine", seed = "start" }
+E = { lam = [0.005], grid = "fine", seed = "final" }
+F = { lam = [0.01], grid = "fine", seed = "final" }
+G = { lam = [0.02], grid = "fine", seed = "final" }
+H = { lam = [0.04], grid = "fine", seed = "final" }
+I = { lam = [0.005, 0.01], grid = "corner", seed = "final" }
+J = { lam = [0.02, 0.04], grid = "corner", seed = "final" }
+K = { lam = [0.06, 0.12], grid = "corner", seed = "final" }
+L = { lam = [0.25, 0.5], grid = "corner", seed = "final" }

@@ -1,0 +1,12 @@
+{
+ "source": "Single cold HLD solve at s_ref, server run 'hld200' (29 Sep 2026): peak resident memory of the process in GiB (ru_maxrss), instance build included. Table I's HLD time per solve is the calibration's cold start solve instead, so this record keeps the memory only.",
+ "method": "hld",
+ "origins": 200,
+ "theta": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "route_states": 189213,
+ "peak_rss_gib": 1.91
+}

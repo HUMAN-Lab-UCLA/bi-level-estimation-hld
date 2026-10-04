@@ -1,0 +1,63 @@
+{
+ "source": "Conic calibration of the paper at 400 origins from s_ref, server run 'conic400' (72 MOSEK threads, 12 h limit). Not finished, the run (30 Sep 2026) ended after 2 cold solves of 4.7 h each (the start and the first forward difference), and no 24 h run was made at this size.",
+ "run": {
+  "command": "calibrate",
+  "inner": "conic",
+  "origins": 400,
+  "tag": "conic_400",
+  "threads": 72,
+  "fd_parallel": false,
+  "fd_threads": null,
+  "limit_hours": 12
+ },
+ "instance": {
+  "origins": 400,
+  "train_routes": 348180
+ },
+ "tolerances": {
+  "eps_M": 3.2336046345842577,
+  "eps_f": 1.9548821215960748,
+  "start_solve_seconds": 16888.78593635559
+ },
+ "cold_solves": [
+  {
+   "theta": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "status": "optimal",
+   "seconds": 16888.78593635559
+  },
+  {
+   "theta": [
+    1.0512710963760241,
+    1.0,
+    1.0
+   ],
+   "status": "optimal",
+   "seconds": 16674.861765384674
+  }
+ ],
+ "outer": [
+  {
+   "iter": 0,
+   "theta": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "L_D": 4.331481427932879,
+   "L_M": 3.2336046345842577,
+   "L_f": 1.9548821215960748,
+   "R2": 0.696360617127662,
+   "CPC": 0.7910706341866561,
+   "h": 0.0,
+   "accepted": true,
+   "solve": {
+    "seconds": 16888.78593635559,
+    "calls": 0
+   }
+  }
+ ]
+}

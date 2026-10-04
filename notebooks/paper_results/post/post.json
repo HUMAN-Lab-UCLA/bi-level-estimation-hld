@@ -1,0 +1,409 @@
+{
+ "instance": {
+  "train_origins": 2247,
+  "test_origins": 225,
+  "train_pairs": 143418,
+  "test_pairs": 15006,
+  "train_routes": 1233892,
+  "test_routes": 129006,
+  "links": 630403,
+  "congestible": 200149,
+  "train_commuters": 1706973.0,
+  "test_commuters": 184630.0,
+  "mode_names": [
+   "car",
+   "ride",
+   "walk",
+   "bike",
+   "pt"
+  ],
+  "dest_attributes": [
+   "distance_km",
+   "log_size",
+   "logdist",
+   "match20"
+  ],
+  "origin_order_pinned": true,
+  "detectors": 1873,
+  "detectors_matched": 1567,
+  "links_per_detector": 3.402680280791321
+ },
+ "points": {
+  "ref": {
+   "theta": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "beta_d": [
+    -0.014820022915844472,
+    0.6884830723707707,
+    -0.46455845162273196,
+    5.035585626936743
+   ],
+   "beta_m": [
+    -2.100196933845347,
+    -2.501367738763279,
+    -3.7917434969416046,
+    -1.8934569976175728,
+    0.6182343347526333
+   ],
+   "theta_beta_d": [
+    -0.014820022915844472,
+    0.6884830723707707,
+    -0.46455845162273196,
+    5.035585626936743
+   ],
+   "theta_beta_m": [
+    -2.100196933845347,
+    -2.501367738763279,
+    -3.7917434969416046,
+    -1.8934569976175728,
+    0.6182343347526333
+   ],
+   "losses": {
+    "L_D": 4.097362137710862,
+    "L_M": 4.448267692830481,
+    "L_f": 1.7849393408565104,
+    "R2": 0.6093594555895443,
+    "CPC": 0.7845296778277019
+   },
+   "held_out": {
+    "pairs": 15006.0,
+    "origins": 225.0,
+    "commuters": 184630.0,
+    "destination_log_loss": 4.097362137710862,
+    "observed_conditional_entropy": 3.94457538944282,
+    "log_loss_minus_entropy_kl": 0.15278674826804162,
+    "uniform_log_loss": 4.308478290588864,
+    "positive_outcomes_with_zero_probability": 0.0,
+    "cpc": 0.7845296778277019,
+    "flow_rmse": 9.790213300427737,
+    "flow_mean_observed": 12.303745168599226,
+    "r2_raw_flows_identity": 0.6093594555895443,
+    "r2_log_flows_identity": 0.20867189609014125,
+    "pearson_raw_flows": 0.7806237012330666,
+    "mode": {
+     "origins_with_acs": 185.0,
+     "county_share": [
+      0.8151179900611082,
+      0.09218176073368088,
+      0.026962072584344285,
+      0.010616028423419044,
+      0.055122148197447554
+     ],
+     "county_constant_mae_pp": {
+      "car": 8.289257235448403,
+      "ride": 3.8178021587959714,
+      "walk": 2.8999123102724256,
+      "bike": 1.1736857418545263,
+      "pt": 4.584573080849971
+     },
+     "by_mode": {
+      "car": {
+       "mae_pp_equal_origin": 8.381437147688214,
+       "mae_pp_commuter_weighted": 7.090719479977156,
+       "mean_signed_error_pp": 0.8967825961143641,
+       "observed_mean_share": 0.7910019691233765,
+       "predicted_mean_share": 0.7999697950845203
+      },
+      "ride": {
+       "mae_pp_equal_origin": 3.8338150261070614,
+       "mae_pp_commuter_weighted": 3.58915892487672,
+       "mean_signed_error_pp": -0.21170228430314772,
+       "observed_mean_share": 0.10005917663501687,
+       "predicted_mean_share": 0.0979421537919854
+      },
+      "walk": {
+       "mae_pp_equal_origin": 2.7654444799554674,
+       "mae_pp_commuter_weighted": 2.097715709201416,
+       "mean_signed_error_pp": -2.364353836812308,
+       "observed_mean_share": 0.033814887741126363,
+       "predicted_mean_share": 0.010171349373003288
+      },
+      "bike": {
+       "mae_pp_equal_origin": 1.0581766242801067,
+       "mae_pp_commuter_weighted": 1.1144781134089143,
+       "mean_signed_error_pp": -0.2539594994040647,
+       "observed_mean_share": 0.010007520521865395,
+       "predicted_mean_share": 0.007467925527824749
+      },
+      "pt": {
+       "mae_pp_equal_origin": 6.202465186121558,
+       "mae_pp_commuter_weighted": 5.430046709756803,
+       "mean_signed_error_pp": 1.9332330244051568,
+       "observed_mean_share": 0.0651164459786148,
+       "predicted_mean_share": 0.08444877622266636
+      }
+     }
+    }
+   },
+   "in_sample": {
+    "pairs": 143418.0,
+    "origins": 2247.0,
+    "commuters": 1706973.0,
+    "destination_log_loss": 4.076580715539004,
+    "observed_conditional_entropy": 3.924791328251553,
+    "log_loss_minus_entropy_kl": 0.15178938728745095,
+    "uniform_log_loss": 4.2619534727905055,
+    "positive_outcomes_with_zero_probability": 0.0,
+    "cpc": 0.784927813918567,
+    "flow_rmse": 8.95117351233594,
+    "flow_mean_observed": 11.902083420491152,
+    "r2_raw_flows_identity": 0.5959675904398465,
+    "r2_log_flows_identity": 0.1682650438293528,
+    "pearson_raw_flows": 0.7719957594747754,
+    "mode": {
+     "origins_with_acs": 1811.0,
+     "county_share": [
+      0.811479658838708,
+      0.09850659950533673,
+      0.025942874498927914,
+      0.008068368510954084,
+      0.05600249864607345
+     ],
+     "county_constant_mae_pp": {
+      "car": 7.948778592209481,
+      "ride": 3.924099671508858,
+      "walk": 2.4686536994978363,
+      "bike": 0.9270570748651431,
+      "pt": 4.834455858548424
+     },
+     "by_mode": {
+      "car": {
+       "mae_pp_equal_origin": 8.253011327368982,
+       "mae_pp_commuter_weighted": 7.261326888388624,
+       "mean_signed_error_pp": 1.0829185126990688,
+       "observed_mean_share": 0.7920147185703602,
+       "predicted_mean_share": 0.8028439036973509
+      },
+      "ride": {
+       "mae_pp_equal_origin": 3.9229014492482874,
+       "mae_pp_commuter_weighted": 3.8470447024039878,
+       "mean_signed_error_pp": -0.4440841816826821,
+       "observed_mean_share": 0.10273487937930255,
+       "predicted_mean_share": 0.09829403756247575
+      },
+      "walk": {
+       "mae_pp_equal_origin": 2.318466645976741,
+       "mae_pp_commuter_weighted": 2.0110351920620295,
+       "mean_signed_error_pp": -1.8872777110024004,
+       "observed_mean_share": 0.02921609020789802,
+       "predicted_mean_share": 0.010343313097874013
+      },
+      "bike": {
+       "mae_pp_equal_origin": 0.8844583084317404,
+       "mae_pp_commuter_weighted": 0.8594745930601504,
+       "mean_signed_error_pp": -0.07238720763616613,
+       "observed_mean_share": 0.008189002272450771,
+       "predicted_mean_share": 0.00746513019608911
+      },
+      "pt": {
+       "mae_pp_equal_origin": 6.143101897399277,
+       "mae_pp_commuter_weighted": 5.63679774011659,
+       "mean_signed_error_pp": 1.3208305876221798,
+       "observed_mean_share": 0.06784530956998841,
+       "predicted_mean_share": 0.0810536154462102
+      }
+     }
+    }
+   },
+   "mean_km": {
+    "observed": 13.29881535463522,
+    "modeled": 15.210303136280327
+   },
+   "dump": "ref_test.parquet",
+   "dump_rows": 15006
+  },
+  "sol": {
+   "theta": [
+    0.3508316403140252,
+    0.9999999999422395,
+    0.03688316746832388
+   ],
+   "beta_d": [
+    -0.0650555602220168,
+    1.8276001345629862,
+    -1.1774779070126196,
+    12.65013691692553
+   ],
+   "beta_m": [
+    -2.1003459256781274,
+    -2.508395660743416,
+    -3.7756136466379875,
+    -1.8632924036402199,
+    -0.30499759487535083
+   ],
+   "theta_beta_d": [
+    -0.022823548904238006,
+    0.6411799530468656,
+    -0.41309650555076255,
+    4.4380682847619894
+   ],
+   "theta_beta_m": [
+    -2.1003459255568107,
+    -2.5083956605985303,
+    -3.7756136464199064,
+    -1.8632924035325953,
+    -0.30499759485773403
+   ],
+   "losses": {
+    "L_D": 4.069258308650252,
+    "L_M": 4.118289780990447,
+    "L_f": 1.7850586138686395,
+    "R2": 0.624306495385166,
+    "CPC": 0.8044711933040907
+   },
+   "held_out": {
+    "pairs": 15006.0,
+    "origins": 225.0,
+    "commuters": 184630.0,
+    "destination_log_loss": 4.069258308650252,
+    "observed_conditional_entropy": 3.94457538944282,
+    "log_loss_minus_entropy_kl": 0.12468291920743146,
+    "uniform_log_loss": 4.308478290588864,
+    "positive_outcomes_with_zero_probability": 0.0,
+    "cpc": 0.8044711933040907,
+    "flow_rmse": 9.601085538710436,
+    "flow_mean_observed": 12.303745168599226,
+    "r2_raw_flows_identity": 0.624306495385166,
+    "r2_log_flows_identity": 0.3952810792159792,
+    "pearson_raw_flows": 0.7944260958995015,
+    "mode": {
+     "origins_with_acs": 185.0,
+     "county_share": [
+      0.8151179900611082,
+      0.09218176073368088,
+      0.026962072584344285,
+      0.010616028423419044,
+      0.055122148197447554
+     ],
+     "county_constant_mae_pp": {
+      "car": 8.289257235448403,
+      "ride": 3.8178021587959714,
+      "walk": 2.8999123102724256,
+      "bike": 1.1736857418545263,
+      "pt": 4.584573080849971
+     },
+     "by_mode": {
+      "car": {
+       "mae_pp_equal_origin": 8.218025142738323,
+       "mae_pp_commuter_weighted": 6.25427369634955,
+       "mean_signed_error_pp": 3.616107007759285,
+       "observed_mean_share": 0.7910019691233765,
+       "predicted_mean_share": 0.8271630392009695
+      },
+      "ride": {
+       "mae_pp_equal_origin": 3.8165838218775856,
+       "mae_pp_commuter_weighted": 3.601909363366161,
+       "mean_signed_error_pp": 0.11972214934156086,
+       "observed_mean_share": 0.10005917663501687,
+       "predicted_mean_share": 0.10125639812843247
+      },
+      "walk": {
+       "mae_pp_equal_origin": 2.9034107870281565,
+       "mae_pp_commuter_weighted": 2.2239900309244645,
+       "mean_signed_error_pp": -2.6349544477168236,
+       "observed_mean_share": 0.033814887741126363,
+       "predicted_mean_share": 0.007465343263958124
+      },
+      "bike": {
+       "mae_pp_equal_origin": 1.035698719521159,
+       "mae_pp_commuter_weighted": 1.0897778050123605,
+       "mean_signed_error_pp": -0.3938052372496482,
+       "observed_mean_share": 0.010007520521865395,
+       "predicted_mean_share": 0.006069468149368915
+      },
+      "pt": {
+       "mae_pp_equal_origin": 4.617730433787013,
+       "mae_pp_commuter_weighted": 3.9541706890344406,
+       "mean_signed_error_pp": -0.7070694721343735,
+       "observed_mean_share": 0.0651164459786148,
+       "predicted_mean_share": 0.05804575125727106
+      }
+     }
+    }
+   },
+   "in_sample": {
+    "pairs": 143418.0,
+    "origins": 2247.0,
+    "commuters": 1706973.0,
+    "destination_log_loss": 4.045767177902036,
+    "observed_conditional_entropy": 3.924791328251553,
+    "log_loss_minus_entropy_kl": 0.12097584965048291,
+    "uniform_log_loss": 4.2619534727905055,
+    "positive_outcomes_with_zero_probability": 0.0,
+    "cpc": 0.8064650446873556,
+    "flow_rmse": 8.506108233814558,
+    "flow_mean_observed": 11.902083420491152,
+    "r2_raw_flows_identity": 0.6351468827972859,
+    "r2_log_flows_identity": 0.3724948675670584,
+    "pearson_raw_flows": 0.8019330261330189,
+    "mode": {
+     "origins_with_acs": 1811.0,
+     "county_share": [
+      0.811479658838708,
+      0.09850659950533673,
+      0.025942874498927914,
+      0.008068368510954084,
+      0.05600249864607345
+     ],
+     "county_constant_mae_pp": {
+      "car": 7.948778592209481,
+      "ride": 3.924099671508858,
+      "walk": 2.4686536994978363,
+      "bike": 0.9270570748651431,
+      "pt": 4.834455858548424
+     },
+     "by_mode": {
+      "car": {
+       "mae_pp_equal_origin": 7.962522506162804,
+       "mae_pp_commuter_weighted": 6.676627177903232,
+       "mean_signed_error_pp": 3.4999912617283417,
+       "observed_mean_share": 0.7920147185703602,
+       "predicted_mean_share": 0.8270146311876435
+      },
+      "ride": {
+       "mae_pp_equal_origin": 3.9271142632925975,
+       "mae_pp_commuter_weighted": 3.877126837479724,
+       "mean_signed_error_pp": -0.14966484805099445,
+       "observed_mean_share": 0.10273487937930255,
+       "predicted_mean_share": 0.10123823089879262
+      },
+      "walk": {
+       "mae_pp_equal_origin": 2.439557862904572,
+       "mae_pp_commuter_weighted": 2.1197012574706906,
+       "mean_signed_error_pp": -2.165556983076278,
+       "observed_mean_share": 0.02921609020789802,
+       "predicted_mean_share": 0.007560520377135233
+      },
+      "bike": {
+       "mae_pp_equal_origin": 0.8498616801561486,
+       "mae_pp_commuter_weighted": 0.8268827602017483,
+       "mean_signed_error_pp": -0.2091671692234259,
+       "observed_mean_share": 0.008189002272450771,
+       "predicted_mean_share": 0.006097330580216513
+      },
+      "pt": {
+       "mae_pp_equal_origin": 4.896349807138418,
+       "mae_pp_commuter_weighted": 4.1537223337008875,
+       "mean_signed_error_pp": -0.9756022613776436,
+       "observed_mean_share": 0.06784530956998841,
+       "predicted_mean_share": 0.05808928695621198
+      }
+     }
+    }
+   },
+   "mean_km": {
+    "observed": 13.29881535463522,
+    "modeled": 13.259846252928863
+   },
+   "dump": "sol_test.parquet",
+   "dump_rows": 15006
+  }
+ },
+ "tolerances": {
+  "eps_M": 4.448267692830484,
+  "eps_f": 1.7849393408565084
+ }
+}

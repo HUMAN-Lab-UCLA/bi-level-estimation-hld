@@ -1,0 +1,31 @@
+# Settings of the paper's figures (python figures/make_figures.py). Input paths are relative to --results.
+
+[inputs]
+post = "post/post.json"                 # hldcal post: scores and pair-level dumps at s_ref ("ref") and s* ("sol")
+calibration = "calibrate/hld_2250"      # hldcal calibrate: tolerances and the search path (run.json)
+mesh = "mesh"                           # hldcal mesh: mesh_A.json ... mesh_L.json
+
+[maps]
+count_range = [5.0, 1.0e4]              # log color range of arrivals per workplace tract
+legend_counts = [10, 100, 1000, 10000]
+scale_bar_km = 20
+
+[distributions]
+draws = 200                             # multinomial draws of each tract's commuters from the model
+seed = 20260913
+band_km = 2
+max_km = 60
+
+[outer]
+size_in = [3.45, 2.05]                  # one column, two panels side by side
+font_scale = 0.68
+theta_min = 0.02
+lamp_range = [0.1, 250]                 # vertical axis of panel (a), in lambda' = 1 / lambda
+lam_ticks = [0.005, 0.02, 0.06, 0.25, 1, 4]
+window = [1.760, 1.820, 4.08, 4.48]     # panel (b): L_f range, then L_M range ([] fits the path and tolerances)
+tick_steps = [0.01, 0.1]                # panel (b): tick spacing on L_f and L_M
+gray_keep = 0.25                        # share of the band color kept where the mode tolerance fails
+start_dz = -0.22
+point_size = 3.2
+star_alpha = 0.85
+hide_near_star = 0.03

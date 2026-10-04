@@ -1,0 +1,15 @@
+{
+ "source": "Single cold conic solve at s_ref, server run 'conicd2250' (29-30 Sep 2026): MOSEK interior point on the dual form with 184 threads, CVXPY canonicalization included; peak resident memory of the process in GiB (ru_maxrss), instance build included.",
+ "method": "conic",
+ "origins": 2250,
+ "theta": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "threads": 184,
+ "status": "optimal",
+ "solve_seconds": 11666.8,
+ "route_states": 1233892,
+ "peak_rss_gib": 446.28
+}

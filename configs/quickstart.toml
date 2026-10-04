@@ -1,0 +1,8 @@
+# Quick start: the paper's settings on a small instance (run with --origins 10).
+# From s_ref = (1, 1, 1) the first local step is zero on instances this small (the linearized flow constraint
+# blocks every descent direction of L_D); this start leaves the search room to move.
+inherit = "paper.toml"
+
+[outer]
+start = [0.6, 0.9, 0.5]
+max_outer = 4

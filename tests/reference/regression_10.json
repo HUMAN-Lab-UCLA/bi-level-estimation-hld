@@ -1,0 +1,25 @@
+{
+ "description": "10-origin fixture (configs/smoke.toml, --origins 10): instance sizes, the start solve at s_ref = (1, 1, 1) and the losses there. Bit-identical on the reference machine (macOS arm64, Python 3.13.2, numpy 2.5.1, scipy 1.18.0, pandas 3.0.5).",
+ "origins": 10,
+ "train": {"destination_states": 1290, "route_states": 11108, "link_states": 57984, "congestible": 54114,
+           "pairs_without_a_path": 1, "total_jobs": 25049.0},
+ "test": {"origins": 4, "destination_states": 616, "route_states": 5432, "link_states": 35028},
+ "price_scale": 0.00026639233034832493,
+ "start_solve": {
+  "calls": 2143,
+  "how": "flow(q0.9999)<0.004,mom<0.0001",
+  "beta_d": [-0.021475370173395077, 0.7604810837937129, -0.43752762216160257, 4.631660734761304],
+  "beta_m": [-2.3114905083267887, -2.3997959119576002, -3.3480561398816078, -2.236481936986774, 0.9189318764793948],
+  "residual_moment": 9.86516454126729e-05,
+  "residual_flow": 1.9682876667461558e-06,
+  "xi_positive": 9568
+ },
+ "losses": {"L_D": 4.728090110082331, "L_M": 4.971917581470014, "L_f": 1.852924316826455,
+            "R2": 0.5651358017545798, "CPC": 0.7578728524152522},
+ "conic": {"description": "cold MOSEK solve at s_ref (conic.* of configs/paper.toml); max_rel_dbeta = max_k |beta_conic_k - beta_hld_k| / |beta_hld_k| against start_solve",
+           "status": "optimal",
+           "beta": [-0.021486514357197135, 0.760492569550256, -0.4374762909440002, 4.631570165444365,
+                    -2.3114589434245203, -2.3999906776475792, -3.3480278614410204, -2.2365478095844185,
+                    0.9192595364318585],
+           "max_rel_dbeta": 0.0005189286010941077}
+}
