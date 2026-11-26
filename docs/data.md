@@ -2,7 +2,7 @@
 
 The code reads three kinds of input:
 
-1. **Public data** (LEHD LODES, Census Gazetteer, ACS, TIGER). `data/fetch_public_data.sh` downloads it and
+1. **Public data** (LEHD LODES, Census Gazetteer, ACS, TIGER). `hldcal fetch` downloads it and
    `hldcal prepare` converts it.
 2. **A road network** in the open two-table format below. The paper's network was built from OpenStreetMap roads
    and GTFS transit. It is not distributed with the repository and is available from the authors on request.
@@ -59,7 +59,7 @@ config is the one that inherits nothing. [method.md](method.md#configuration) gi
 | TIGER/Line 2020 tracts, California | `tl_2020_06_tract.zip` | <https://www2.census.gov/geo/tiger/TIGER2020/TRACT/> | Tract polygons, used only by the maps figure |
 
 ```bash
-bash data/fetch_public_data.sh                         # about 170 MB into data/raw
+hldcal fetch                                           # about 170 MB into data/raw
 hldcal prepare lodes  --raw data/raw/lodes --out data/processed
 hldcal prepare tracts --tiger data/raw/tiger/tl_2020_06_tract.zip --out data/processed/la_tracts_2020.gpkg
 ```

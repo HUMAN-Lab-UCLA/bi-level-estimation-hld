@@ -1,6 +1,5 @@
 # data and run outputs are never committed (see docs/data.md); notebooks/paper_results/ holds the stored results of the paper
-/data/*
-!/data/fetch_public_data.sh
+data/
 !src/hldcal/data/
 results/
 cache/

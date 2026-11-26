@@ -1,4 +1,4 @@
-"""Command line: hldcal {prepare, build, calibrate, solve, mesh, post, tables}.
+"""Command line: hldcal {fetch, prepare, build, calibrate, solve, mesh, post, tables}.
 
 Paths given on the command line are relative to the working directory: the flags (--config, --run, --out, ...) and
 the path values of --set (paths.*, instance.origin_order). Paths inside a config file resolve against the config
@@ -80,6 +80,14 @@ def _add_common(p: argparse.ArgumentParser, origins: bool = True) -> None:
         p.add_argument("--origins", type=int, required=True, help="number of estimation origins N")
     p.add_argument("--set", action="append", metavar="SECTION.KEY=VALUE",
                    help="override one config key (repeatable), e.g. outer.max_outer=5")
+
+
+def cmd_fetch(args: argparse.Namespace) -> None:
+    from .data.fetch import fetch_public_data
+
+    raw = fetch_public_data(args.out)
+    print(f"public inputs are in {raw}; next: "
+          f"hldcal prepare lodes --raw {raw / 'lodes'} --out {raw.parent / 'processed'}")
 
 
 def cmd_prepare(args: argparse.Namespace) -> None:
@@ -290,6 +298,10 @@ def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(prog="hldcal", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="command", required=True)
+
+    p = sub.add_parser("fetch", help="download the public inputs (LODES, Gazetteer, ACS, TIGER), about 170 MB")
+    p.add_argument("--out", help="raw-data directory (default $HLDCAL_DATA/raw, else data/raw)")
+    p.set_defaults(func=cmd_fetch)
 
     p = sub.add_parser("prepare", help="prepare the public inputs and convert a network or counts")
     psub = p.add_subparsers(dest="what", required=True)
