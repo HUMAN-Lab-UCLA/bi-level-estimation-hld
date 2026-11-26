@@ -43,7 +43,7 @@ dependencies = [
 [project.optional-dependencies]
 conic = ["mosek>=11.2.4"]
 figures = ["matplotlib>=3.8", "geopandas>=0.14", "shapely>=2"]
-dev = ["pytest>=8", "ruff"]
+dev = ["ruff"]
 
 [project.urls]
 Repository = "https://github.com/Tenglonghong/bi-level-estimation-hld"
@@ -64,14 +64,6 @@ where = ["src"]
 [tool.setuptools.package-data]
 hldcal = ["py.typed"]
 
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-addopts = "-q"
-markers = [
-  "data: needs the prepared public data plus a network and traffic counts (see docs/data.md)",
-  "mosek: needs MOSEK and a license",
-]
-
 [tool.ruff]
 target-version = "py311"
 line-length = 120
@@ -84,4 +76,4 @@ ignore = ["E731", "E741", "B023", "B905"]
 "notebooks/*.ipynb" = ["E402"]  # imports follow the cell that puts src/ and figures/ on sys.path
 
 [tool.ruff.lint.isort]
-known-first-party = ["hldcal", "conftest"]
+known-first-party = ["hldcal"]

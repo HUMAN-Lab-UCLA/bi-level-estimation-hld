@@ -110,8 +110,8 @@ multithread, so more cores do not speed it up. Thread counts matter only for the
 
 ## Determinism and caveats
 
-- **Reproducibility.** On one platform, runs are deterministic. On the reference machine, the 10-origin
-  regression test reproduces the stored start solve bit for bit, including the number of oracle calls. Another
+- **Reproducibility.** On one platform, runs are deterministic: a rerun on the same machine
+  reproduces the start solve bit for bit, including the number of oracle calls. Another
   CPU or BLAS changes the L-BFGS-B trajectory, and each inner solve then stops at a different point inside the
   same stop rule. The outer search takes the same steps, but results agree to solver tolerance, not digit for
   digit. Rerun on an Apple-silicon laptop, the county calibration gives ε_M = 4.4504 and s* = (0.347, 1, 0.0369),
@@ -127,21 +127,3 @@ multithread, so more cores do not speed it up. Thread counts matter only for the
 - **Timings.** They depend on load and thread counts. Memory is reported in GiB (the paper's "GB").
 - **Mesh.** The paper's mesh was seeded from exploratory iterates and solved by an earlier corrector without
   re-seeding. A rerun therefore reproduces the outer-search figure within solver tolerance, not pixel for pixel.
-
-## Tests
-
-```bash
-pytest                          # everything available; the synthetic unit tests alone take a few seconds
-pytest -m "not data and not mosek"   # only the unit tests on synthetic instances (no data, no MOSEK)
-pytest -m data                  # 10-origin regression against tests/reference/regression_10.json (~2 min)
-pytest -m mosek                 # the conic baseline with MOSEK
-```
-
-Tests marked `data` or `mosek` skip themselves when the prepared data or a MOSEK license is missing. The unit tests
-cover the oracle (log-sum-exp, gradients against finite differences, BPR and Beckmann identities) and inner solves
-against the CVXPY formulation. They also cover implicit sensitivities against finite-difference re-solves and
-against the conic forward differences, the filter and local step, short calibrations with the HLD and conic inner
-solvers, post-processing, tables, figures, configuration, data utilities and the CLI. The data-backed tests need
-the prepared data, a network and counts. Set `HLDCAL_POST=results/post_paper/post.json` (the post of `notebooks/paper_results/county`)
-to also compare with the paper's Table II. The comparison is to three decimals, so the post of a rerun on another
-platform can fail it (see [Reproducibility](#determinism-and-caveats)).

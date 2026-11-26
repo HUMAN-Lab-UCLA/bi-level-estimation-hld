@@ -89,7 +89,7 @@ The pieces behind the command line are available in Python:
 ```python
 from hldcal import HLDSolver, InnerProblem, LossEvaluator, build_instances, load_config, scales
 
-cfg = load_config("configs/smoke.toml")
+cfg = load_config("configs/paper.toml")
 pair = build_instances(cfg, origins=10)                       # estimation + validation instances
 problem = InnerProblem(pair.train, lambda0=cfg.instance.lambda0)
 sol = HLDSolver(problem, cfg.solver).solve(scales(1, 1, 1))   # one inner solve at s_ref

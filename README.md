@@ -59,7 +59,6 @@ figures/         make_figures.py for Figs. 2-4
 configs/         paper.toml (the paper's settings), quickstart.toml, pinned origin order and others
 data/            fetch_public_data.sh; the downloaded and prepared inputs go here (not committed)
 docs/            data, reproduction and method notes
-tests/           unit tests on synthetic instances and data-backed regression tests
 ```
 
 ## Citation
