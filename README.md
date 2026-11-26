@@ -29,13 +29,13 @@ county iterates in `notebooks/paper_results/county` when the data below are avai
 ## Data
 
 The public inputs (LEHD LODES, ACS, the Census Gazetteer and TIGER/Line) are downloaded by
-`scripts/fetch_public_data.sh` and prepared by `hldcal prepare`. The road network (OpenStreetMap roads and GTFS
+`data/fetch_public_data.sh` and prepared by `hldcal prepare`. The road network (OpenStreetMap roads and GTFS
 transit, as `links.parquet` and `nodes.parquet`) and the paper's detector-to-link map for Caltrans PeMS counts are
 not distributed, and both are available from the authors on request. [docs/data.md](docs/data.md) gives the
 sources, the file formats and how to build your own network and counts.
 
 ```bash
-bash scripts/fetch_public_data.sh                      # about 170 MB into data/raw
+bash data/fetch_public_data.sh                         # about 170 MB into data/raw
 hldcal prepare lodes  --raw data/raw/lodes --out data/processed
 hldcal prepare tracts --tiger data/raw/tiger/tl_2020_06_tract.zip --out data/processed/la_tracts_2020.gpkg
 ```
@@ -57,7 +57,7 @@ src/hldcal/      the package
 notebooks/       reproduce_paper.ipynb and the stored results it reads (paper_results/)
 figures/         make_figures.py for Figs. 2-4
 configs/         paper.toml (the paper's settings), quickstart.toml, pinned origin order and others
-scripts/         fetch_public_data.sh, reproduce_paper.sh, a Slurm example
+data/            fetch_public_data.sh; the downloaded and prepared inputs go here (not committed)
 docs/            data, reproduction and method notes
 tests/           unit tests on synthetic instances and data-backed regression tests
 ```

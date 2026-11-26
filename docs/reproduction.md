@@ -50,8 +50,7 @@ second `calibrate` into the same `--out` stops unless you pass `--overwrite`, wh
 
 ## Commands and expected values
 
-`scripts/reproduce_paper.sh` runs everything below in order and skips calibrations that have already finished.
-The conic steps run only with `RUN_CONIC=1`. Every command except `prepare` and `tables` takes `--config`, which
+Every command except `prepare` and `tables` takes `--config`, which
 defaults to `configs/paper.toml`.
 
 | Paper result | Command | Expected |
@@ -91,8 +90,8 @@ with other jobs. The conic solves used 184 MOSEK threads, and MOSEK's memory gro
 runs on a laptop, and the county calibration needs about 7 GB. Building route pools takes about 3 s per origin on
 one core, so about 2 h for the county the first time. They are cached in `data/cache/pools`. The twelve mesh lanes
 take about 16 lane-hours in total. The conic baseline needs 150-450 GB per solve at 184 threads. Its cold solves
-take 0.6-3.2 h each, so only the 100-origin conic calibration finished. `scripts/slurm/calibrate.sbatch` is a
-generic Slurm example. MOSEK prints its factorization work (flops) per solve in its log. Pass
+take 0.6-3.2 h each, so only the 100-origin conic calibration finished.
+MOSEK prints its factorization work (flops) per solve in its log. Pass
 `--set conic.verbose=true` to see it.
 
 ## Software and threads
