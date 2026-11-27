@@ -69,6 +69,11 @@ the sector table of 2,495 tracts (every county tract with LODES jobs or resident
 table matters, because ties in the destination ranking follow it. The command reproduces the order of the table
 behind the paper's runs. The ACS files need no preparation and no API key.
 
+The Census Bureau has since revised the LODES block-to-tract crosswalk (`ca_xwalk.csv.gz`), so a fresh download
+gives 1,245,839 tract pairs, about 370 of which differ from the paper's table. For the paper's exact inputs, run
+`prepare lodes` and then replace `data/processed/la_tract_od_2019.parquet` with the copy attached to the
+[`preprint-v1` release](https://github.com/Tenglonghong/bi-level-estimation-hld/releases/tag/preprint-v1).
+
 **Origin order.** `configs/origin_order_la2019.txt` lists the 2,494 home tracts of the OD table (LA County tract GEOIDs,
 public identifiers) in the order of the paper's runs, by LODES commuters. The estimation and validation origins are
 drawn from this order (`split_seed = 21`); [reproduction.md](reproduction.md#tracts-and-origins) relates these counts to
