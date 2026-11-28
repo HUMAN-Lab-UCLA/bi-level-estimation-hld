@@ -47,13 +47,7 @@ hldcal prepare tracts --tiger data/raw/tiger/tl_2020_06_tract.zip --out data/pro
 ## Repository layout
 
 ```
-src/hldcal/      the package
-  data/          prepare and load LODES, ACS, Gazetteer, TIGER, the network and the counts
-  instance/      route pools, origin split, estimation and validation instances
-  hld/           HLD inner solver and implicit sensitivities
-  outer/         ε-constraint outer search (calibrate)
-  conic/         conic baseline (CVXPY + MOSEK)
-  *.py           losses, post-processing, tables, loss mesh, timed solves, command line
+src/hldcal/      the package: data loading, instances, HLD solver, outer search, conic baseline
 notebooks/       reproduce_paper.ipynb and the stored results it reads (paper_results/)
 figures/         make_figures.py for Figs. 2-4
 configs/         paper.toml (the paper's settings), quickstart.toml, pinned origin order and others
