@@ -46,7 +46,7 @@ figures = ["matplotlib>=3.8", "geopandas>=0.14", "shapely>=2"]
 dev = ["ruff"]
 
 [project.urls]
-Repository = "https://github.com/Tenglonghong/bi-level-estimation-hld"
+Repository = "https://github.com/HUMAN-Lab-UCLA/bi-level-estimation-hld"
 Paper = "https://arxiv.org/abs/2610.35723"
 
 [project.scripts]

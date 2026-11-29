@@ -4,7 +4,7 @@ title: "bi-level-estimation-hld: code for Learning Behavioral Parameters of Netw
 type: software
 version: 1.0.0
 license: MIT
-repository-code: "https://github.com/Tenglonghong/bi-level-estimation-hld"
+repository-code: "https://github.com/HUMAN-Lab-UCLA/bi-level-estimation-hld"
 authors:
   - family-names: Hong
     given-names: Tenglong
